@@ -1,0 +1,10 @@
+{
+  "name": "gramsatya",
+  "version": "1.0.0",
+  "description": "Independent tamper-proof village grievance reporting & community verification PWA",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "verify": "node --check server.js && node --check public/app.js && node --check public/i18n.js && node --check public/sw.js"
+  }
+}

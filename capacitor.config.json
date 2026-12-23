@@ -1,0 +1,12 @@
+{
+  "appId": "org.gramsatya.villageledger",
+  "appName": "GramSatya",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
