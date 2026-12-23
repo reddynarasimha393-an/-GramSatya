@@ -6,10 +6,12 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT || 3456);
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '0.0.0.0';
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : (process.env.VERCEL ? '/tmp/gramsatya-data' : path.join(ROOT_DIR, 'data'));
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const LEDGER_FILE = path.join(DATA_DIR, 'ledger.jsonl');
 const BACKUP_FILE = path.join(DATA_DIR, 'ledger.backup.jsonl');
@@ -1630,7 +1632,7 @@ if (!fs.existsSync(ANCHORS_FILE)) {
   createAnchor('Initial village genesis snapshot', 'Public Village Notice Board');
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   try {
     const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     if (urlObj.pathname.startsWith('/api/')) {
@@ -1662,9 +1664,15 @@ const server = http.createServer(async (req, res) => {
     console.error('[GramSatya Error]', err);
     return sendJson(res, 500, { error: err.message || 'Internal server error' });
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`GramSatya running at http://${HOST}:${PORT}`);
-  console.log(`Ledger file: ${LEDGER_FILE}`);
-});
+const server = http.createServer(requestHandler);
+
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`GramSatya running at http://${HOST}:${PORT}`);
+    console.log(`Ledger file: ${LEDGER_FILE}`);
+  });
+}
+
+module.exports = requestHandler;
