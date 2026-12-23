@@ -190,6 +190,25 @@ button { cursor: pointer; }
 
 .net-pill.offline .net-dot { background: #fde047; }
 
+.install-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #14532d;
+  min-height: 34px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.install-pill:hover {
+  background: #dcfce7;
+}
+
 /* Desktop Navigation */
 .desktop-nav {
   background: var(--surface);

@@ -4,7 +4,9 @@
   "webDir": "public",
   "bundledWebRuntime": false,
   "server": {
-    "androidScheme": "https"
+    "url": "https://gramsatya.onrender.com",
+    "androidScheme": "https",
+    "cleartext": false
   },
   "android": {
     "allowMixedContent": false

@@ -42,6 +42,7 @@
     openIssueId: null,
     recognition: null,
     isListening: false,
+    deferredInstallPrompt: null,
     offlineQueue: []
   };
 
@@ -1116,6 +1117,29 @@
     window.addEventListener('online', () => { renderNetworkStatus(); syncOfflineQueue(); });
     window.addEventListener('offline', renderNetworkStatus);
     $('syncQueueBtn').addEventListener('click', syncOfflineQueue);
+
+    // PWA One-Tap Install Button
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      $('installAppBtn').style.display = 'inline-flex';
+    });
+    window.addEventListener('appinstalled', () => {
+      state.deferredInstallPrompt = null;
+      $('installAppBtn').style.display = 'none';
+      showToast('GramSatya installed on your device!');
+    });
+    $('installAppBtn').addEventListener('click', async () => {
+      if (!state.deferredInstallPrompt) {
+        return showToast('Use browser menu (⋮) → Install app / Add to Home screen.');
+      }
+      state.deferredInstallPrompt.prompt();
+      const choice = await state.deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        $('installAppBtn').style.display = 'none';
+      }
+      state.deferredInstallPrompt = null;
+    });
 
     $('searchInput').addEventListener('input', e => {
       state.search = e.target.value;

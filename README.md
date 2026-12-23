@@ -1,5 +1,7 @@
 # GramSatya — Tamper-Proof Citizen Village Ledger
 
+**Live Web App:** https://gramsatya.onrender.com *(installable as a mobile/desktop app via **Install App** / **Add to Home Screen**)*
+
 An independent, offline-first Progressive Web App (PWA) for reporting village problems to state governments where **no official or admin can silently edit, delete, or fake-close complaints**.
 
 Zero external npm dependencies are required — built with Node.js standard library + browser Web Crypto API + Service Worker + IndexedDB.
